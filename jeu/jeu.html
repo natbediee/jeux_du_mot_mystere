@@ -1,12 +1,16 @@
 <!DOCTYPE html>
 <html>
     <head>
+        <link rel="stylesheet" href="./public/jeu.css">
+        <link href="https://fonts.googleapis.com/css?family=Open+Sans&display=swap" rel="stylesheet">
         <meta charset="utf-8" />
         <title>Le Jeu du mot mystère</title>
     </head>
 
     <body><div id="page">
         <div id="entete">
+             <h1>Le Jeu du mot mystère</h1>
+             <a href="index.html">Retour Menu</a>
         </div>
 
         <div id="regles">
@@ -15,13 +19,26 @@
         </div>
 
         <div id="air_de_jeu">
+            <br>
+            <input type="text" id="lettre0" class="aTrouver" size="1"/>
+            <input type="text" id="lettre1" class="aTrouver" size="1"/>
+            <input type="text" id="lettre2" class="aTrouver" size="1"/>
+            <input type="text" id="lettre3" class="aTrouver" size="1"/>
+            <input type="text" id="lettre4" class="aTrouver" size="1"/>
+            <input type="text" id="lettre5" class="aTrouver" size="1"/>
+            <input type="text" id="lettre6" class="aTrouver" size="1"/>
+            <br><br>
+            <button id="jeu">Nouveau Jeu</button>
         </div>
 
         <div id="visu">
+            <img id="affichage" src="./public/jeu07.png" alt="jeu07">
         </div>
 
         <div id="reponse">
+            <button id="fin">Voir la solution</button>
+            <p id="message"> </p>
         </div>
-
+    <script src="./public/jeu.js"></script>
     </div></body>
 </html>

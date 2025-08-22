@@ -1,6 +1,16 @@
 /* sélection des éléments de la page pour travailler avec */
+var airDeJeu = document.getElementById("air_de_jeu")
+var inputs = document.getElementsByClassName("aTrouver")
+var jeu = document.getElementById("jeu")
+var fin = document.getElementById("fin")
+var message = document.getElementById("message")
+var affichage = document.getElementById("affichage")
 
 /* déclaration des variables */
+var solution = "Demandez un nouveau jeu"
+var etape = 0
+var bravo = 0
+var mots="svelte"
 
 /* déclaration des fonctions */
 
@@ -43,6 +53,10 @@ function perdre(nodes, solution){
 }
 
 /* logique de jeu */
+/*alert(getNiveau())
+alert(jeu.innerHTML)*/
+desactiver(inputs, true)
+message.innerHTML = solution
 
 //Liste de mots pour le niveau facile
 
@@ -53,12 +67,42 @@ function perdre(nodes, solution){
 /* évènements */
 
 //Click sur le bouton 'nouveau jeu'
+jeu.addEventListener("click", function(){
+    solution = mots
+
+    desactiver(inputs, false)
+    affichage.src = "./public/jeu00.png"
+    message.innerHTML = ""
+    message.setAttribute("style", "color: #302535")
+    bravo = 0
+    etape = 0
+})
 
 //Click sur le bouton 'voir la solution'
 
 //saisie dans un champs texte
 for (var i = 0; i < inputs.length; i++) {
     inputs[i].addEventListener("change",function(){
+        var position = this.getAttribute("id").charAt(6)
+        var saisie = this.value
+        var lettre = solution.charAt(position)
+    
+        if(saisie.toLowerCase() == lettre.toLowerCase())
+        {
+            bravo++
+
+            if (bravo == 6)
+            {
+                gagner(inputs, solution)
+            }
+        }else{
+            etape++
+            affichage.src = './public/jeu0'+etape+'.png'
+
+            if(etape > 6){
+                perdre(inputs, solution)
+            }
+        }
     })
 }
 
